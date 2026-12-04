@@ -224,3 +224,19 @@ html[data-motion=reduced] .cinema-curtain{display:none}html[data-motion=reduced]
 .editor-empty{display:flex;align-items:center;gap:10px;border:1px dashed #cfdcb4;background:#f6f8ee;border-radius:11px;padding:14px;color:#6f8548;margin-bottom:6px}
 .editor-empty p{font-size:12px;line-height:1.9;color:#647351}
 @media(max-width:520px){.ready-toggle{padding:11px 12px;font-size:12px}.ready-toggle small{display:none}.ready-panel{padding:10px}.ready-tools{flex-direction:column}.ready-tools .button{width:100%;justify-content:center}.ready-item{align-items:stretch;flex-direction:column;gap:7px}.ready-item>button{align-self:flex-end}.ready-item p{white-space:normal}.ready-list{max-height:270px}}
+
+/* Wrong answers are private to the challenge owner. */
+.review-locked{display:flex;align-items:flex-start;gap:12px;text-align:right;margin-top:19px;padding:14px 16px;background:#f3f6ea;border:1px dashed #cfdcb4;border-radius:11px}
+.review-locked>span{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border-radius:11px;background:#e4edd0;color:#6f8741}
+.review-locked strong{display:block;font-size:14px;color:#3f5230;overflow-wrap:anywhere}
+.review-locked p{font-size:12px;line-height:1.95;color:#6b7a5a;margin-top:3px}
+.review-owner-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#7a8a67;margin-top:12px}
+.studio-player>span .wrong-chip{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 8px;border-radius:30px;font-style:normal;font-size:10px;font-weight:700;background:#f8eadf;border:1px solid #ecd2b9;color:#a8683f}
+.studio-player>span .wrong-chip.all-right{background:#eaf2da;border-color:#cfe0b0;color:#5f7c3d}
+.review-filter{display:flex;gap:6px;margin-bottom:13px;background:#edf0e1;padding:5px;border-radius:9px}
+.review-filter button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;font-size:12px;font-weight:700;border-radius:7px;color:#647450}
+.review-filter button.active{background:#fffef9;color:#2b3225;box-shadow:0 1px 4px #2b322514}
+.owner-review>div.is-wrong{background:#fbf1e8;border-color:#edd5bd}
+.owner-review>div.is-wrong>svg{color:#b97a4c}
+.owner-review>div.is-wrong small{color:#8a5a37;font-weight:700}
+@media(max-width:520px){.review-locked{padding:12px}.review-locked strong{font-size:13px}.review-locked p{font-size:11px}}
