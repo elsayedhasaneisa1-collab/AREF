@@ -13,7 +13,7 @@
 | `SUPABASE_DB_URL` | نعم | رابط Supabase Pooler (`postgresql://postgres.[REF]:[PASS]@...pooler.supabase.com:6543/postgres`) |
 | `SITE_URL` | مستحسن | رابط موقعك العام بعد النشر (`https://your-domain.com`) |
 
-*(ملاحظة: الكود يقبل `DATABASE_URL` كبديل تلقائي لو كان مضافًا في بيئتك.)*
+*(ملاحظة: الكود يقبل `DATABASE_URL` كبديل تلقائي لو كان مضافًا في بيئتك. لا يوجد متغيّر لشهادة التشفير: شهادة جذر Supabase مثبّتة في الكود، والاتصال مشفّر ومتحقق منه دائمًا.)*
 
 ## حماية موارد Supabase المدمجة
 - **حماية الاتصالات (Supavisor Ready):** مجمّع صغير (`max: 3` على Vercel، `allowExitOnIdle: true`، `idleTimeoutMillis: 10s`) يمنع استنزاف اتصالات Supabase.

@@ -1,5 +1,7 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+import { rootCertificates } from "node:tls";
+import { SUPABASE_ROOT_CA } from "./supabase-ca";
 
 const rawUrl = process.env.SUPABASE_DB_URL || process.env.DATABASE_URL;
 if (!rawUrl) {
@@ -11,22 +13,19 @@ const host = parsed.hostname.toLowerCase();
 const isLocal = host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]";
 const isSupabase = host.endsWith(".supabase.co") || host.endsWith(".supabase.com");
 
-// Strip URL ssl parameters on remote hosts so node-postgres doesn't override pool.ssl
+// Remove URL TLS parameters on remote hosts so node-postgres cannot override pool.ssl
+// (e.g. ?sslmode=no-verify would silently disable certificate verification).
 if (!isLocal) {
   for (const param of ["sslmode", "sslrootcert", "sslcert", "sslkey", "uselibpqcompat"]) {
     parsed.searchParams.delete(param);
   }
 }
 
-const caCert = process.env.SUPABASE_CA_CERT?.replace(/\\n/g, "\n");
+// Remote connections are always encrypted AND verified:
+// pinned Supabase Root CA + Node's system roots, strict hostname check.
 const sslConfig = isLocal
   ? undefined
-  : caCert
-    ? { ca: caCert, rejectUnauthorized: true }
-    : isSupabase
-      // Supabase Supavisor pooler uses Supabase Root 2021 CA (not in Node's default bundle)
-      ? { rejectUnauthorized: false }
-      : { rejectUnauthorized: true };
+  : { ca: [SUPABASE_ROOT_CA, ...rootCertificates], rejectUnauthorized: true };
 
 const globalForDb = globalThis as typeof globalThis & { __arefPool?: Pool };
 
@@ -34,12 +33,11 @@ export const pool =
   globalForDb.__arefPool ??
   new Pool({
     connectionString: parsed.href,
-    // Keep pool small to protect Supabase connection limits (Transaction 6543 / Session 5432)
+    // Small pool protects Supabase connection limits (Transaction 6543 / Session 5432)
     max: process.env.VERCEL ? 3 : 5,
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 5000,
     query_timeout: 8000,
-    maxUses: 5000,
     allowExitOnIdle: true,
     application_name: "aref-supabase",
     ssl: sslConfig,
