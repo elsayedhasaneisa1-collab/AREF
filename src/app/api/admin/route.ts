@@ -34,7 +34,7 @@ export async function POST(request: Request) { try {
     const input = body.settings as Partial<SiteSettings>; if (!input || typeof input!=="object") throw new ApiError("راجع الإعدادات.");
     const current = await getSettings();
     const next: SiteSettings = {...current,siteName:cleanText(input.siteName,35,"اسم الموقع"),heroTitle:cleanText(input.heroTitle,60,"العنوان"),heroAccent:cleanText(input.heroAccent,60,"العنوان المميز"),heroDescription:cleanText(input.heroDescription,240,"الوصف"),announcement:input.announcement?cleanText(input.announcement,220,"التنبيه"):"",maxQuestions:Math.min(30,Math.max(5,Math.round(Number(input.maxQuestions)||15))),socialLinks:cleanSocialLinks(input.socialLinks || [])};
-    for (const key of ["allowCustom","soundEnabled","voiceEnabled","publicLeaderboard","sitePaused"] as const) next[key] = input[key]===true;
+    for (const key of ["allowCustom","readyBank","soundEnabled","voiceEnabled","publicLeaderboard","sitePaused"] as const) next[key] = input[key]===true;
     await db.insert(settings).values({id:1,value:next}).onConflictDoUpdate({target:settings.id,set:{value:next}}); refreshPublic(true);
   } else if (body.action === "question") {
     const q = body.question as Record<string,unknown>; if (!q || !Array.isArray(q.options) || q.options.length!==4) throw new ApiError("السؤال محتاج ٤ اختيارات.");

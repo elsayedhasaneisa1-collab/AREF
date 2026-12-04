@@ -3,6 +3,7 @@ import { challenges, questions } from "@/db/schema";
 import { getSettings, cleanText, cleanName, getProfile, ApiError, errorResponse, hash, rateLimit, readBody, privateJson, refreshPublic } from "@/lib/server";
 import { notifyNewChallenge } from "@/lib/push";
 import type { SavedQuestion } from "@/lib/data";
+import { readyQuestionMap } from "@/lib/question-bank";
 import { randomBytes } from "node:crypto";
 import { inArray } from "drizzle-orm";
 import { after } from "next/server";
@@ -16,10 +17,11 @@ export async function POST(request: Request) { try {
   const items = body.questions.map((item: unknown) => { if (!item || typeof item!=="object" || Array.isArray(item)) throw new ApiError("راجع الأسئلة قبل النشر."); return item as Record<string,unknown>; });
   const ids = items.flatMap((q) => typeof q.id === "string" && !q.id.startsWith("custom-") ? [cleanText(q.id,80,"كود السؤال")] : []);
   if (new Set(ids).size !== ids.length) throw new ApiError("ما ينفعش نفس السؤال يتكرر.");
-  const bank = ids.length ? await db.select().from(questions).where(inArray(questions.id,ids)) : [];
+  const dbIds = ids.filter((id) => !readyQuestionMap.has(id));
+  const bank = dbIds.length ? await db.select().from(questions).where(inArray(questions.id,dbIds)) : [];
   const saved: SavedQuestion[] = items.map((item) => {
     const answer = item.answer; if (typeof answer!=="number" || !Number.isInteger(answer) || answer<0 || answer>3) throw new ApiError("حدّد الإجابة الصحيحة لكل سؤال.");
-    const found = bank.find((q) => q.id === item.id);
+    const found = bank.find((q) => q.id === item.id) ?? (config.readyBank !== false && typeof item.id === "string" ? readyQuestionMap.get(item.id) : undefined);
     if (found) {
       if (JSON.stringify(item.options) !== JSON.stringify(found.options)) throw new ApiError("سؤال جاهز اتعدل من بنك الأسئلة. احذفه واختاره من جديد.",409);
       return {...found,answer};

@@ -191,3 +191,36 @@ html[data-motion=reduced] .cinema-curtain{display:none}html[data-motion=reduced]
 .avatar-options label span{font-weight:700;font-size:11px;color:#3c4932}
 .avatar-options label i{top:5px;left:5px;width:17px;height:17px;box-shadow:0 1px 4px rgba(40,48,34,.2)}
 @media(max-width:520px){.avatar-options label .player-avatar{width:46px;height:46px}.avatar-options label{padding:8px 4px 7px}}
+
+/* Ready-made question bank picker inside the challenge editor. */
+.ready-bank{border:1px solid #dfe7d0;border-radius:12px;background:#fbfcf5;margin-bottom:13px;overflow:hidden}
+.ready-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13px;font-weight:700;color:#3f5230;text-align:right}
+.ready-toggle>span{display:flex;align-items:center;gap:8px;flex:1}
+.ready-toggle b{background:#c3d771;color:#2b3225;border-radius:20px;padding:1px 10px;font-size:11px}
+.ready-toggle small{font-size:11px;color:#7a8a66;font-weight:400}
+.ready-toggle:hover{background:#f1f5e6}
+.ready-panel{border-top:1px solid #e3e9d6;padding:12px;animation:question-in .25s ease both}
+.ready-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:9px;scrollbar-width:thin;scrollbar-color:#cbd6b5 transparent}
+.ready-cats button{white-space:nowrap;border:1px solid #dce5ca;background:#fffef9;border-radius:30px;padding:6px 13px;font-size:12px;color:#617050;flex:none}
+.ready-cats button:hover{background:#f0f4e5}
+.ready-cats button.active{background:#3f5132;border-color:#3f5132;color:#fffef9;font-weight:700}
+.ready-tools{display:flex;gap:8px;margin:3px 0 10px}
+.ready-search{flex:1;display:flex;align-items:center;gap:7px;border:1px solid #dfe7d1;border-radius:8px;background:#fffef9;padding:0 10px;color:#8a9c70;min-width:0}
+.ready-search input{border:0;background:transparent;padding:8px 0;font-size:12px;width:100%;min-height:36px;box-shadow:none!important}
+.ready-tools .button{flex:none;gap:6px;font-size:12px}
+.ready-list{display:grid;gap:7px;max-height:300px;overflow-y:auto;padding-inline-end:3px;scrollbar-width:thin;scrollbar-color:#cbd6b5 transparent;overscroll-behavior:contain}
+.ready-item{display:flex;align-items:center;gap:10px;border:1px solid #e3e9d6;background:#fffef9;border-radius:9px;padding:9px 11px;transition:border-color .2s,background .2s}
+.ready-item:hover{border-color:#c6d5a8}
+.ready-item>div{flex:1;min-width:0}
+.ready-item strong{display:block;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.ready-item p{font-size:11px;color:#7b8a68;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ready-item>button{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;font-weight:700;border-radius:7px;padding:7px 11px;background:#2b3225;color:#fffef8;flex:none}
+.ready-item>button:hover:not(:disabled){background:#3f5132}
+.ready-item.picked{background:#eef4e0;border-color:#c5d5a6}
+.ready-item.picked>button{background:#dbe8c5;color:#4c6634;opacity:1}
+.ready-empty,.ready-hint{font-size:11px;color:#7a8a66;display:flex;align-items:center;gap:6px;line-height:1.8}
+.ready-empty{padding:14px 4px}
+.ready-hint{margin-top:9px}
+.editor-empty{display:flex;align-items:center;gap:10px;border:1px dashed #cfdcb4;background:#f6f8ee;border-radius:11px;padding:14px;color:#6f8548;margin-bottom:6px}
+.editor-empty p{font-size:12px;line-height:1.9;color:#647351}
+@media(max-width:520px){.ready-toggle{padding:11px 12px;font-size:12px}.ready-toggle small{display:none}.ready-panel{padding:10px}.ready-tools{flex-direction:column}.ready-tools .button{width:100%;justify-content:center}.ready-item{align-items:stretch;flex-direction:column;gap:7px}.ready-item>button{align-self:flex-end}.ready-item p{white-space:normal}.ready-list{max-height:270px}}

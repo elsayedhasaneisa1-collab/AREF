@@ -12,7 +12,7 @@ export function privateJson(value: unknown, status = 200) { return Response.json
 export const getSettings = unstable_cache(async () => {
   const [row] = await db.select().from(settings).where(eq(settings.id, 1)).limit(1);
   return { ...defaultSettings, ...row?.value };
-}, ["aref-settings-v3"], { revalidate: 120, tags: ["aref-settings"] });
+}, ["aref-settings-v4"], { revalidate: 120, tags: ["aref-settings"] });
 export function refreshPublic(content = false) { if (content) revalidateTag("aref-settings", { expire: 0 }); revalidateTag("aref-site", { expire: 0 }); }
 export function refreshChallenge(id: string) { revalidateTag(`aref-challenge-${id.toUpperCase()}`, { expire: 0 }); }
 export async function cleanupExpired() {

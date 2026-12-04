@@ -6,12 +6,12 @@ export type SocialLink = { platform: SocialPlatform; url: string };
 export type SiteSettings = {
   siteName: string; heroTitle: string; heroAccent: string; heroDescription: string;
   announcement: string; maxQuestions: number; allowCustom: boolean; soundEnabled: boolean;
-  voiceEnabled: boolean; publicLeaderboard: boolean; sitePaused: boolean; socialLinks: SocialLink[];
+  voiceEnabled: boolean; publicLeaderboard: boolean; sitePaused: boolean; socialLinks: SocialLink[]; readyBank: boolean;
 };
 export const defaultSettings: SiteSettings = {
   siteName: "مين عارفك؟", heroTitle: "صحابك كتير…", heroAccent: "بس مين عارفك؟",
   heroDescription: "اعمل تحديك، ابعته لصحابك، وسيب «عارف» يكشف لك مين حافظك بجد… ومين بيألف عليك!",
-  announcement: "", maxQuestions: 15, allowCustom: true, soundEnabled: true, voiceEnabled: true, publicLeaderboard: true, sitePaused: false, socialLinks: [],
+  announcement: "", maxQuestions: 15, allowCustom: true, soundEnabled: true, voiceEnabled: true, publicLeaderboard: true, sitePaused: false, socialLinks: [], readyBank: true,
 };
 export const categories = ["كل الأسئلة", "على مزاجك", "حكاياتنا", "طباع وأسرار", "أحلام وخيال"];
 export type Leader = { id: number; name: string; avatar: string; score: number; total: number; ownerName: string; createdAt: string };
@@ -44,12 +44,12 @@ export type Profile = { id: string; name: string; email: string; avatar: string 
 export const features = [
   { icon:"mic",title:"عارف يقولها بصراحة",text:"شخصية مش بس شكل! بتشجعك وتتفاعل مع نتيجتك." },
   { icon:"sparkles",title:"لحظة حقيقة… سينمائية",text:"عارف ولمعة على المسرح، ومشهد بيتغيّر حسب درجتك." },
-  { icon:"sliders",title:"تحديك على مزاجك",text:"اكتب الأسئلة، اختار الإجابات، واضبط الوقت والخصوصية." },
+  { icon:"sliders",title:"تحديك على مزاجك",text:"اختار من أكتر من ١٠٠ سؤال جاهز أو اكتب أسئلتك، واضبط الوقت والخصوصية." },
   { icon:"trophy",title:"لكل شلّة استوديو",text:"منصة فائزين، تحليل للأسئلة، وبطاقة ستوري من تصميمك." },
   { icon:"share",title:"اللمة تبدأبلينك",text:"لينك بمعاينة خاصة باسمك، ورسالة جاهزة تتبعت للشلة." },
   { icon:"shield",title:"النتائج على اختيارك",text:"خلي ترتيب التحدي خاص، وشارك بطاقة من غير أسماء لو حابب." },
 ];
-export const allFeatures = ["تحدي باسمك","أسئلة من تأليفك","تغيير ترتيب الأسئلة","حفظ المسودة تلقائيًا","مؤقت اختياري","مشهد نتيجة بشخصيتين","إعلان صوتي حسب جهازك","احتفالات وحركات","بطاقة نتيجة المشارك","وضع سكرين شوت لصاحب التحدي","تصدير ترتيب مربع أو ستوري","إخفاء أسماء المشاركين في الصورة","تحليل لكل سؤال","تفاصيل إجابة كل صاحب","اختيار من ٢٠ أفاتار (١٠ شبابي + ١٠ بناتي)","حساب اختياري","تحديات الحساب عبر الأجهزة","نسخ رابط التحدي","مشاركة متعددة المنصات","بطاقة معاينة باسم المنشئ","كود دخول قصير","QR للدعوة","ترتيب مستقل لكل تحدي","ترتيب عام أو خاص","صلاحية للتحدي","سجل تحدياتك","تحكم في الصوت","تقليل الحركة","تثبيت كتطبيق","إشعارات بإذن المستخدم","تنقل بلوحة المفاتيح","إيقاف تحديك","اقتراحات وشكاوى"];
+export const allFeatures = ["تحدي باسمك","+١٠٠ سؤال جاهز في ١٠ تصنيفات","اختيار عشوائي للأسئلة","أسئلة من تأليفك","تغيير ترتيب الأسئلة","حفظ المسودة تلقائيًا","مؤقت اختياري","مشهد نتيجة بشخصيتين","إعلان صوتي حسب جهازك","احتفالات وحركات","بطاقة نتيجة المشارك","وضع سكرين شوت لصاحب التحدي","تصدير ترتيب مربع أو ستوري","إخفاء أسماء المشاركين في الصورة","تحليل لكل سؤال","تفاصيل إجابة كل صاحب","اختيار من ٢٠ أفاتار (١٠ شبابي + ١٠ بناتي)","حساب اختياري","تحديات الحساب عبر الأجهزة","نسخ رابط التحدي","مشاركة متعددة المنصات","بطاقة معاينة باسم المنشئ","كود دخول قصير","QR للدعوة","ترتيب مستقل لكل تحدي","ترتيب عام أو خاص","صلاحية للتحدي","سجل تحدياتك","تحكم في الصوت","تقليل الحركة","تثبيت كتطبيق","إشعارات بإذن المستخدم","تنقل بلوحة المفاتيح","إيقاف تحديك","اقتراحات وشكاوى"];
 export function arabicNumber(n: number) { return n.toLocaleString("ar-EG"); }
 export function resultTitle(percent: number) { return percent >= 80 ? "صاحب العمر!" : percent >= 50 ? "عارفك… بس مش أوي!" : "لسه فيه حكايات تتحكى"; }
 export function normalizeChallengeId(value: string) { const id = value.toUpperCase(); return /^[A-F0-9]{7,10}$/.test(id) ? id : ""; }
